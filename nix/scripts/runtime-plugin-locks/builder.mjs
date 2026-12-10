@@ -18,6 +18,17 @@ export function createLockBuilder({
 }) {
   verifyCompatibilityTool();
 
+  function materializePackageLock(row, artifact, packageRoot) {
+    return packageLocks.materialize({
+      artifact, packageRoot, attrName: attrNameForId(row.id),
+      probe: (hash, lockFile) => probeLockMaterialization(row, artifact, hash, "package-lock", lockFile),
+      onFailure: (reason, error) => ({
+        skipped: skip(row, reason,
+          reason === "package-lock-evidence-incomplete" ? error.message : briefError(error)),
+      }),
+    });
+  }
+
   function dependencyModeForArtifact(
     row,
     artifact,
@@ -48,6 +59,11 @@ export function createLockBuilder({
       const missingBundledRoots = declaredDependencyRoots(dependencies, optionalDependencies)
         .filter((dependencyRoot) => !bundledRootSet.has(dependencyRoot));
       if (missingBundledRoots.length > 0) {
+        // Packages that opt out of runtime bundling can still bundle a few
+        // dependencies (Codex bundles acorn). Release package-lock evidence
+        // locks the whole closure, and npm ci replaces the partial tree.
+        const result = shrinkwrap ? null : materializePackageLock(row, artifact, packageRoot);
+        if (result) return result;
         return {
           skipped: skip(
             row,
@@ -60,14 +76,7 @@ export function createLockBuilder({
     }
 
     if (!shrinkwrap) {
-      const result = packageLocks.materialize({
-        artifact, packageRoot, attrName: attrNameForId(row.id),
-        probe: (hash, lockFile) => probeLockMaterialization(row, artifact, hash, "package-lock", lockFile),
-        onFailure: (reason, error) => ({
-          skipped: skip(row, reason,
-            reason === "package-lock-evidence-incomplete" ? error.message : briefError(error)),
-        }),
-      });
+      const result = materializePackageLock(row, artifact, packageRoot);
       if (result) return result;
       return {
         skipped: skip(
@@ -231,7 +240,7 @@ export function createLockBuilder({
         dependencies,
         optionalDependencies,
         bundleDependencies: dependencyResult.dependencyMode === "bundled" ? artifact.bundleDependencies : [],
-        bundledPackageRoots,
+        bundledPackageRoots: dependencyResult.dependencyMode === "bundled" ? bundledPackageRoots : [],
         clawhubPackageName: artifact.clawhubPackageName,
         clawhubVersion: artifact.clawhubVersion,
         clawhubArtifactKind: artifact.clawhubArtifactKind,
@@ -301,5 +310,5 @@ export function createLockBuilder({
     return resolved.artifact ? buildArtifactLock(row, resolved.artifact) : resolved;
   }
 
-  return { processRow };
+  return { processRow, buildArtifactLock };
 }

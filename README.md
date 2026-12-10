@@ -146,9 +146,10 @@ If a package has `npm-shrinkwrap.json`, nix-openclaw can replay that dependency
 graph with `npmDepsHash`. For lockless OpenClaw catalog plugins, the pin updater
 can instead select the exact package name and version from the upstream
 `openclaw-<version>-dependency-evidence.zip` asset, record its lock and hashes,
-and replay it during the Nix build. If a plugin bundles `node_modules`,
-nix-openclaw validates and copies the bundled deps. Other plugin authors must
-publish shrinkwrap or bundled runtime deps.
+and replay it during the Nix build. A catalog plugin that bundles only some of
+its deps, such as `codex`, also uses that release lock. If a plugin bundles all
+of its `node_modules`, nix-openclaw validates and copies the bundled deps. Other
+plugin authors must publish shrinkwrap or bundled runtime deps.
 
 ### npm and ClawHub Sources
 

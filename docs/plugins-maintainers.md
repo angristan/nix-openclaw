@@ -51,6 +51,12 @@ lock. The generated record includes `npmDepsHash`, `npmPackageLockFile`,
 `npmPackageLockSha256`, and `npmPackageLockEvidence` (asset identity, Nix hash,
 source, source SHA, generation time). Only build copies are normalized.
 Entries must declare an empty `omittedWorkspaceDependencies` array; partial locks are skipped as `package-lock-evidence-incomplete`, with the omitted dependency names in `report.json`.
+Packages that bundle only some declared dependencies (Codex bundles `acorn`)
+also use this mode when evidence exists: `npm ci` replaces the partial tree with
+the locked graph, and the record lists no bundled roots. Without evidence they
+stay skipped as `partial-bundled-runtime-dependencies`. Prebuilt per-platform
+binaries come from the same lock; `fetchNpmDeps` fetches every platform's
+package, and `npm ci` installs only the host's.
 
 Verification has two tiers. Pin-time validation in `scripts/update-pins.sh`
 sets `OPENCLAW_RUNTIME_PLUGIN_VERIFY_EVIDENCE_ASSET=1`: for every package-lock
