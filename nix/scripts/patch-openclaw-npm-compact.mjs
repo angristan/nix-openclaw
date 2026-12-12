@@ -16,6 +16,19 @@ export const compactContracts = {
 };
 
 export const compactLayouts = {
+  "2026.12.10": {
+    policy: ["hardlink-policy-BmnQ0jqK.mjs", "0d09715f49ec1b5e9ba614581ffc63cb2aa8f3cc589b0fcce2711274b1fb7d60"],
+    paths: ["paths-DByYcLX1.mjs", "1ca7224efcf47146f5956b2424bf9d7f47e73e92a2495bcc7bdb60c997fc60c7"],
+    cache: ["plugin-cache-files-DIU3Z8DG.mjs", "4e9537fd6257a5880ddd067538e114ebad1a8a343170f38f4e2a771d56463aba"],
+    ownership: ["discovery-CqoTgUPA.mjs", "6cf467eb5dfb3696cbf47b8484b664b952e6e433bebe3962097971e5f8b09cfb"],
+    install: ["missing-configured-plugin-install-x8fkEVGI.mjs", "7d03917fd422fb9ff053f181df5eabe08670e8e77d1f60c055ebca135fcb0f2e"],
+    oauth: ["mcp-oauth-D5_nGqKs.mjs", "ce1acf053442b727af93ae1dc7c6f4aabf4c0f7e3a81fcfacf0c86cb0606beb8"],
+    oauthStore: ["mcp-oauth-store-ChCqbXQQ.mjs", "d4534e42b6861ba81c58428a92156c39b6812031d471dbf778f841281d210a8f"],
+    assets: ["control-ui-assets-CuDHR5WS.mjs", "e1d38c6ddef7ab25987207015047bb779c98f18555c7dbcdc51af2447e9a7d2e"],
+    pluginAssets: ["control-ui-assets-DL_rNIwa.mjs", "d1aaf57b32b52ad1d1adce63945f805c186dd0d004c01affc663653a0826112e"],
+    reload: ["control-ui-plugin-assets-Bk6cFISN.mjs", "15d7631182ffdb546472ba7fa85aeb6a7c2dd8f9d79d72b94ac6862e2d7bd540"],
+    gitShim: ["agent-git-shim-install-B_AirxOM.mjs", "c7b1f6f556aedddfaf497ed36be7fc1bce1b16ea23a95d20e6d8e173d01777b8"],
+  },
   "2026.12.9": {
     policy: ["hardlink-policy-BmnQ0jqK.mjs", "0d09715f49ec1b5e9ba614581ffc63cb2aa8f3cc589b0fcce2711274b1fb7d60"],
     paths: ["paths-DByYcLX1.mjs", "1ca7224efcf47146f5956b2424bf9d7f47e73e92a2495bcc7bdb60c997fc60c7"],
