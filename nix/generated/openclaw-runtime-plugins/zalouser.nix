@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.4.10";
   expectedIntegrity = "";
   packageName = "@openclaw/zalouser";
-  version = "2026.12.9";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/zalouser/-/zalouser-2026.12.9.tgz";
-  npmIntegrity = "sha512-4XmZnOwDD2N1561vKdq7knpnGizkpeLd4G90+1JNVyX82xVJKd21iK6xTmteTsV2mihuBlHzyAdguu3Y3cloAg==";
-  npmShasum = "4bbec7b9f04a674783e65b8bf6794db9c4e7051d";
-  nixHash = "sha256-6N/cHHmmvkVfn64AjxNMT0kGQbESwqEQxlQS8lv9tVI=";
+  version = "2026.12.11";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/zalouser/-/zalouser-2026.12.11.tgz";
+  npmIntegrity = "sha512-v7e/IHqTRgk5Y1utcAjwOTVbYrGJ0Qqvd68QAmk9a27kj38RixOOsHKmYXtcXJjs1s0SyKNlrsivZM3NdQi5LA==";
+  npmShasum = "1d404f6bb483e96163012a1a390a6e17862b343f";
+  nixHash = "sha256-M2F3vUieTw8KhoBjR1h3pdhrypY+ExAYNO10l8HOVJM=";
   dependencyMode = "bundled";
   manifestId = "zalouser";
-  openclawCompat = ">=2026.12.9";
-  peerOpenClaw = ">=2026.12.9";
+  openclawCompat = ">=2026.12.11";
+  peerOpenClaw = ">=2026.12.11";
   runtimeExtensions = [
     "./dist/index.js"
   ];
